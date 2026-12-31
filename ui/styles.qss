@@ -1,0 +1,62 @@
+QWidget {
+    font-family: "Montserrat", "Roboto", "Bahnschrift", "Iranian Sans", "B Yekan", "Segoe UI", "Tahoma";
+}
+
+QLabel#app_title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+QPushButton {
+    min-height: 36px;
+    min-width: 125px;
+    padding: 4px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid rgba(140, 140, 140, 0.45);
+    border-radius: 8px;
+}
+
+QLineEdit, QComboBox, QSpinBox {
+    min-height: 34px;
+    min-width: 115px;
+    padding: 4px 12px;
+    font-size: 13px;
+    border: 1px solid rgba(140, 140, 140, 0.45);
+    border-radius: 8px;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 26px;
+}
+
+QTabBar::tab {
+    min-height: 38px;
+    padding: 6px 16px;
+    margin: 0px 4px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid rgba(140, 140, 140, 0.35);
+    border-radius: 8px;
+}
+
+QTabBar::tab:selected {
+    border: 2px solid rgba(190, 190, 190, 0.85);
+}
+
+QTableWidget, QChartView {
+    border: 1px solid rgba(140, 140, 140, 0.35);
+    border-radius: 8px;
+}
+
+QHeaderView::section {
+    min-height: 34px;
+    padding: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QTableWidget::item {
+    padding: 4px;
+}

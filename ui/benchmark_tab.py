@@ -3,13 +3,16 @@ from PySide6.QtWidgets import QHeaderView, QTableWidgetItem, QTableWidget, QAbst
 from PySide6.QtCore import Qt
 from core import benchmark_by_size
 from PySide6.QtCharts import QChart, QChartView, QBarSeries, QBarSet, QBarCategoryAxis, QValueAxis
-from PySide6.QtGui import QPainter
+from PySide6.QtGui import QPainter, QFont
 
 class BenchmarkTab(QWidget):
     def __init__(self):
         super().__init__()
         self.main_layout = QVBoxLayout(self)
+        self.main_layout.setContentsMargins(15, 15, 15, 15)
+        self.main_layout.setSpacing(15)
         self.controls_layout = QHBoxLayout()
+        self.controls_layout.setSpacing(15)
 
         # گرفتن ورودی
         combo_title = QLabel("اندازه داده‌ها: ")
@@ -45,12 +48,18 @@ class BenchmarkTab(QWidget):
         self.table.setColumnCount(len(headers))
         self.table.setHorizontalHeaderLabels(headers)
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
+        self.table.setColumnWidth(0, 185)
+        self.table.horizontalHeader().setSectionResizeMode(9, QHeaderView.ResizeMode.Fixed)
+        self.table.setColumnWidth(9, 60)
+        self.table.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.main_layout.addWidget(self.table, 1)
+        self.main_layout.addWidget(self.table, 5)
 
         self.run_button.clicked.connect(self.run_benchmark)
 
         self.charts_layout = QHBoxLayout()
+        self.charts_layout.setSpacing(15)
 
         self.time_chart_view = QChartView()
         self.time_chart_view.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -61,7 +70,7 @@ class BenchmarkTab(QWidget):
         self.charts_layout.addWidget(self.time_chart_view)
         self.charts_layout.addWidget(self.memory_chart_view)
 
-        self.main_layout.addLayout(self.charts_layout, 1)
+        self.main_layout.addLayout(self.charts_layout, 4)
 
     def run_benchmark(self):
         size = int(self.size_combo.currentText())
@@ -69,6 +78,10 @@ class BenchmarkTab(QWidget):
 
         results = benchmark_by_size(size, batch_count)
         self.table.setRowCount(len(results))
+
+        algo_font = QFont()
+        algo_font.setPixelSize(16)
+        algo_font.setBold(True)
 
         for row_index, (name, data) in enumerate(results.items()):
             theory = data["theory"]
@@ -84,6 +97,8 @@ class BenchmarkTab(QWidget):
                 item = QTableWidgetItem(str(value))
 
                 item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                if col_index == 0:
+                    item.setFont(algo_font)
 
                 self.table.setItem(row_index, col_index, item)
 

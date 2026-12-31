@@ -9,8 +9,11 @@ class PlaygroundTab(QWidget):
     def __init__(self):
         super().__init__()
         self.main_layout = QVBoxLayout(self)
+        self.main_layout.setContentsMargins(15, 15, 15, 15)
+        self.main_layout.setSpacing(15)
 
         self.input_layout = QHBoxLayout()
+        self.input_layout.setSpacing(15)
         input_title = QLabel("لیست اعداد: ")
         input_title.setStyleSheet("font-size: 14px; font-weight: bold; margin: 4px;")
         self.input_layout.addWidget(input_title)
@@ -24,6 +27,7 @@ class PlaygroundTab(QWidget):
         self.main_layout.addLayout(self.input_layout)
 
         self.controls_layout = QHBoxLayout()
+        self.controls_layout.setSpacing(15)
         algo_title = QLabel("انتخاب الگوریتم: ")
         algo_title.setStyleSheet("font-size: 14px; font-weight: bold; margin: 4px;")
         self.controls_layout.addWidget(algo_title)
@@ -39,6 +43,7 @@ class PlaygroundTab(QWidget):
         self.main_layout.addLayout(self.controls_layout)
 
         self.output_layout = QHBoxLayout()
+        self.output_layout.setSpacing(15)
         output_title = QLabel("خروجی مرتب‌شده: ")
         output_title.setStyleSheet("font-size: 14px; font-weight: bold; margin: 4px;")
         self.output_layout.addWidget(output_title)

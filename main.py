@@ -20,7 +20,7 @@ class HotReloadWindow(QMainWindow):
     def __init__(self, enable_hot_reload=True):
         super().__init__()
 
-        self.setWindowTitle("Sorting Project")
+        self.setWindowTitle("HS Sort")
         self.resize(1050, 700)
 
         self.container = QWidget()
@@ -99,7 +99,10 @@ class HotReloadWindow(QMainWindow):
 def main():
     app = QApplication(sys.argv)
     app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
-    app.setFont(QFont("Segoe UI", 10))
+    app_font = QFont()
+    app_font.setFamilies(["Montserrat", "Roboto", "Bahnschrift", "Iranian Sans", "B Yekan", "Segoe UI", "Tahoma"])
+    app_font.setPointSize(10)
+    app.setFont(app_font)
 
     enable_hot_reload = "--no-reload" not in sys.argv
     window = HotReloadWindow(enable_hot_reload=enable_hot_reload)
