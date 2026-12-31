@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QVBoxLayout, QWidget, QLabel, QTabWidget
 from ui.benchmark_tab import BenchmarkTab
+from ui.playground_tab import PlaygroundTab
 
 
 class MainView(QWidget):
@@ -12,7 +13,7 @@ class MainView(QWidget):
 
         self.tabs = QTabWidget()
         benchmark_page = BenchmarkTab()
-        playground_page = QWidget()
+        playground_page = PlaygroundTab()
 
         self.tabs.addTab(benchmark_page, "بنچمارک و مقایسه")
         self.tabs.addTab(playground_page, "آزمایشگاه لیست دلخواه")
